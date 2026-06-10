@@ -1,0 +1,34 @@
+# Core codes — prefer VBHN where marked
+- so_hieu: "45/2019/QH14"
+  ten: "Bộ luật Lao động"
+  loai: "Bộ luật"
+  linh_vuc: [lao_dong]
+- so_hieu: "59/2020/QH14"
+  ten: "Luật Doanh nghiệp"
+  loai: "Luật"
+  linh_vuc: [doanh_nghiep]
+- so_hieu: "91/2015/QH13"
+  ten: "Bộ luật Dân sự"
+  loai: "Bộ luật"
+  linh_vuc: [dan_su]
+# Add more Tier A documents here; so_hieu must match doanhieung/vbpl "Số ký hiệu"
+- so_hieu: "100/2015/QH13"
+  ten: "Bộ luật Hình sự"
+  loai: "Bộ luật"
+  linh_vuc: [hinh_su]
+- so_hieu: "47/2014/QH13"
+  ten: "Luật Xuất cảnh, nhập cảnh của công dân Việt Nam"
+  loai: "Luật"
+  linh_vuc: [nhap_canh]
+- so_hieu: "50/2005/QH11"
+  ten: "Luật Sở hữu trí tuệ"
+  loai: "Luật"
+  linh_vuc: [so_huu_tri_tue]
+- so_hieu: "61/2020/QH14"
+  ten: "Luật Đầu tư"
+  loai: "Luật"
+  linh_vuc: [dau_tu]
+- so_hieu: "24/2018/QH14"
+  ten: "Luật An ninh mạng"
+  loai: "Luật"
+  linh_vuc: [an_ninh_mang]

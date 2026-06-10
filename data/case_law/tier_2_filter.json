@@ -1,0 +1,11 @@
+{
+  "source": "tmquan/anle-toaan-gov-vn",
+  "filter": {
+    "precedent_number": null,
+    "court_level": ["toi_cao", "cap_cao"],
+    "doc_subtype": ["giam_doc_tham", "phuc_tham"],
+    "case_type": ["lao_dong", "dan_su"],
+    "year_gte": 2018
+  },
+  "max_per_case_type": 30
+}

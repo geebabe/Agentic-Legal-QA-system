@@ -1,0 +1,6 @@
+{
+  "source": "tmquan/anle-toaan-gov-vn",
+  "filter": "precedent_number IS NOT NULL",
+  "chunk_sections": ["findings", "decision"],
+  "extra_chunks": ["principle_text"]
+}
