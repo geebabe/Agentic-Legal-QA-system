@@ -1,5 +1,8 @@
 """Graph definition & entry point."""
 
+import argparse
+import os
+
 from langgraph.graph import END, StateGraph
 
 from agents.judge_agent import judge_agent
@@ -7,6 +10,24 @@ from agents.query_agent import query_agent
 from agents.search_agent import search_agent
 from agents.summary_agent import summary_agent
 from schema.state import AgentState
+from utils.trace import detail, step
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+MAX_ITERATIONS = int(os.getenv("L_MARS_MAX_ITERATIONS", "3"))
+
+
+def _route_judge(state: AgentState) -> str:
+    sufficient = state.get("sufficient")
+    iteration = state.get("iteration", 0)
+    if sufficient or iteration >= MAX_ITERATIONS:
+        reason = "evidence sufficient" if sufficient else f"max iterations ({MAX_ITERATIONS}) reached"
+        step("Router", f"→ Summary ({reason})")
+        return "summary"
+    step("Router", f"→ Query (loop again, iteration {iteration + 1}/{MAX_ITERATIONS})")
+    return "query"
 
 
 def build_graph() -> StateGraph:
@@ -22,7 +43,7 @@ def build_graph() -> StateGraph:
     graph.add_edge("search", "judge")
     graph.add_conditional_edges(
         "judge",
-        lambda state: "summary" if state.get("sufficient") else "query",
+        _route_judge,
         {"summary": "summary", "query": "query"},
     )
     graph.add_edge("summary", END)
@@ -31,8 +52,23 @@ def build_graph() -> StateGraph:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="L-MARS Vietnamese Legal QA")
+    parser.add_argument("--question", "-q", default="", help="Vietnamese legal question")
+    args = parser.parse_args()
+
     app = build_graph().compile()
-    result = app.invoke({"question": "", "messages": []})
+    initial_state: AgentState = {
+        "question": args.question,
+        "queries": [],
+        "evidence": [],
+        "sufficient": False,
+        "contradictions": [],
+        "answer": "",
+        "refinement_notes": None,
+        "iteration": 0,
+        "messages": [],
+    }
+    result = app.invoke(initial_state)
     print(result.get("answer", ""))
 
 

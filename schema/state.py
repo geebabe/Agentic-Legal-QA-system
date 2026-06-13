@@ -1,6 +1,6 @@
 """TypedDict for LangGraph state."""
 
-from typing import Annotated, TypedDict
+from typing import Annotated, Optional, TypedDict
 
 from langgraph.graph.message import add_messages
 
@@ -12,4 +12,6 @@ class AgentState(TypedDict):
     sufficient: bool
     contradictions: list[str]
     answer: str
+    refinement_notes: Optional[str]
+    iteration: int
     messages: Annotated[list, add_messages]

@@ -2,6 +2,7 @@
 
 from schema.state import AgentState
 from tools.local_retrieval import local_retrieval
+from utils.trace import detail, step
 
 # Signals that strongly suggest a legislation-only query
 _LEG_SIGNALS = {
@@ -50,6 +51,8 @@ def search_agent(state: AgentState) -> AgentState:
     if not queries:
         queries = [state["question"]]
 
+    step("Search", f"Processing {len(queries)} quer{'y' if len(queries) == 1 else 'ies'}...")
+
     evidence: list[dict] = list(state.get("evidence") or [])
     seen_ids: set[str] = {c.get("chunk_id", "") for c in evidence}
 
@@ -58,10 +61,12 @@ def search_agent(state: AgentState) -> AgentState:
         filters = _extract_filters(query, intent)
 
         chunks = local_retrieval(query, filters=filters, top_k=5, intent=intent)
-        for chunk in chunks:
-            cid = chunk.get("chunk_id", "")
-            if cid not in seen_ids:
-                evidence.append(chunk)
-                seen_ids.add(cid)
+        new_chunks = [c for c in chunks if c.get("chunk_id", "") not in seen_ids]
+        for chunk in new_chunks:
+            evidence.append(chunk)
+            seen_ids.add(chunk.get("chunk_id", ""))
 
+        detail(f'"{query[:60]}" [intent={intent}] → {len(new_chunks)} new chunks')
+
+    detail(f"Total evidence pool: {len(evidence)} chunks")
     return {**state, "evidence": evidence}

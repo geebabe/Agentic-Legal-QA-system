@@ -8,7 +8,7 @@ COURTLISTENER_API_KEY = os.getenv("COURTLISTENER_API_KEY", "")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 
 # Model parameters
-MODEL_NAME = os.getenv("L_MARS_MODEL", "gpt-4o")
+MODEL_NAME = os.getenv("L_MARS_MODEL", "gpt-4o-mini")
 TEMPERATURE = float(os.getenv("L_MARS_TEMPERATURE", "0.0"))
 
 # Paths

@@ -3,3 +3,7 @@ docs/
 .claude
 .idea/
 .cursor/
+.env.example
+__pycache__/
+prompts/__pycache__/
+data/raw_pdf/
